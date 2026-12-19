@@ -225,9 +225,12 @@ Os dados ficam em `backend/data/db.json`, criado automaticamente com dados de ex
 - [ ] App mobile (React Native) consumindo a mesma API
 - [ ] Deploy: frontend e API na AWS (ECS/App Runner) com CI/CD
 
-## 👤 Autor
+## 👤 Autor e créditos
 
-**Sergio Henrique**, Desenvolvedor Full Stack Sênior · Goiânia/GO
+**GestãoPessoal PRO** é um projeto de autoria de **Sergio Henrique**, Desenvolvedor Full Stack Sênior, de Goiânia/GO.
+
+Todos os créditos pelo conceito, arquitetura, código, interface e documentação deste projeto são de Sergio Henrique.
+
 [LinkedIn](https://www.linkedin.com/in/sergiodevmaster) · [GitHub](https://github.com/sergiodevmaster-code)
 
 ## 📄 Licença
