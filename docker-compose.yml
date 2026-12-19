@@ -1,0 +1,40 @@
+services:
+  analytics:
+    build: ./analytics
+    container_name: gestao-analytics
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    container_name: gestao-api
+    environment:
+      PORT: "3333"
+      ANALYTICS_URL: "http://analytics:8001"
+      JWT_SECRET: "${JWT_SECRET:-segredo-demo-troque-em-producao}"
+      DEMO_EMAIL: "${DEMO_EMAIL:-demo@gestao.pro}"
+      DEMO_PASSWORD: "${DEMO_PASSWORD:-demo123}"
+      DATA_FILE: "/app/data/db.json"
+    volumes:
+      - gestao-data:/app/data
+    ports:
+      - "3333:3333"
+    depends_on:
+      - analytics
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: "${VITE_API_URL:-http://localhost:3333}"
+    container_name: gestao-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  gestao-data:
