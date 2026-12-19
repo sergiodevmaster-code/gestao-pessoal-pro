@@ -91,7 +91,7 @@ gestao-pessoal-pro/
 │   ├── tests/                 # Testes com pytest
 │   ├── requirements.txt
 │   └── Dockerfile
-├── docs/images/               # Banner, prévia do dashboard e diagrama de arquitetura
+├── docs/images/               # Banner, login, dashboard e diagrama de arquitetura
 ├── scripts/gerar-imagens.py   # Regera as imagens do README (Pillow)
 ├── docker-compose.yml         # Sobe frontend + API + analytics
 ├── .env.example               # Variáveis de ambiente (valores demo)
@@ -105,7 +105,7 @@ gestao-pessoal-pro/
 Pré-requisito: [Docker](https://www.docker.com/) com Docker Compose.
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/sergiodevmaster-code/gestao-pessoal-pro.git
 cd gestao-pessoal-pro
 docker compose up --build
 ```
