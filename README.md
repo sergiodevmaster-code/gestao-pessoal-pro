@@ -47,10 +47,12 @@ Receitas, despesas, orçamentos, metas e insights inteligentes, em português, c
 | API principal | **Node.js 20+ + Express + TypeScript** | Autenticação demo, CRUD, dashboard, CSV, fallback de insights |
 | Analytics | **Python 3.11+ + FastAPI** | Insights, score e previsão de despesas |
 | Persistência | **Arquivo JSON local** (`backend/data/db.json`) | Simples para uso local; estrutura pronta para migrar para PostgreSQL |
-| Infraestrutura | **Docker + Docker Compose** | Sobe os três serviços com um comando |
+| Servidor e infraestrutura | **Docker + Docker Compose** | **Base do servidor**: os três serviços rodam em contêineres Docker, orquestrados pelo Docker Compose com um comando |
 | Testes | **node:test** (Node) e **pytest** (Python) | Lógica financeira e cálculo de insights |
 
 ## 🏗️ Arquitetura
+
+O **Docker é a base do servidor** do GestãoPessoal PRO. Frontend, API Node e analytics Python rodam em contêineres separados, conectados pela rede interna do Docker Compose, com volume persistente para os dados. É o caminho recomendado para rodar o sistema, sem instalar Node ou Python na máquina.
 
 <img src="docs/images/arquitetura.png" alt="Diagrama de arquitetura do GestãoPessoal PRO" width="100%" />
 
